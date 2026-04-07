@@ -29,12 +29,16 @@ namespace OpenRA.Mods.RA2.Orders
 
 		protected override IEnumerable<Order> OrderInner(World world, CPos cell, int2 worldPixel, MouseInput mi)
 		{
-			world.CancelInputMode();
-
 			if (mi.Button == MouseButton.Left && world.Map.Contains(cell))
+			{
 				onTarget(world.Map.CenterOfCell(cell));
-			else
+				// Stay in targeting mode — let the player keep clicking
+			}
+			else if (mi.Button == MouseButton.Right)
+			{
+				world.CancelInputMode();
 				onCancel?.Invoke();
+			}
 
 			yield break;
 		}

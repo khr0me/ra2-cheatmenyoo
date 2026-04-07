@@ -113,7 +113,7 @@ namespace OpenRA.Mods.RA2.Widgets.Logic
 					stormTargeting = false;
 					world.OrderGenerator = new CheatTargetOrderGenerator(
 						"nuke",
-						pos => { nukeTargeting = false; IssueAtPos(CheatSuperweaponPower.NukeOrderString, pos); },
+						pos => { IssueAtPos(CheatSuperweaponPower.NukeOrderString, pos); },
 						() => nukeTargeting = false);
 				};
 			}
@@ -130,7 +130,7 @@ namespace OpenRA.Mods.RA2.Widgets.Logic
 					nukeTargeting  = false;
 					world.OrderGenerator = new CheatTargetOrderGenerator(
 						"weatherstorm",
-						pos => { stormTargeting = false; IssueAtPos(CheatSuperweaponPower.StormOrderString, pos); },
+						pos => { IssueAtPos(CheatSuperweaponPower.StormOrderString, pos); },
 						() => stormTargeting = false);
 				};
 			}
