@@ -1,7 +1,8 @@
 #region Copyright & License Information
 /*
- * CheatMenyoo – sidebar button logic.
- * Opens/closes the CHEATMENYOO_PANEL when the Cheats button is clicked.
+ * CheatMenyoo – hidden hotkey logic.
+ * Opens/closes the CHEATMENYOO_PANEL when the ToggleCheatPanel hotkey is pressed.
+ * No visible button – the panel is only accessible via keyboard shortcut.
  */
 #endregion
 
@@ -15,39 +16,44 @@ namespace OpenRA.Mods.RA2.Widgets.Logic
 		Widget currentPanel;
 
 		[ObjectCreator.UseCtor]
-		public CheatMenyooButtonLogic(Widget widget, World world)
+		public CheatMenyooButtonLogic(Widget widget, ModData modData, World world)
 		{
 			var menuRoot = Ui.Root.Get("MENU_ROOT");
+			var hotkey = modData.Hotkeys["ToggleCheatPanel"];
 
-			var button = widget.GetOrNull<ButtonWidget>("CHEATMENYOO_BUTTON");
-			if (button == null)
-				return;
-
-			button.IsHighlighted = () => currentPanel != null;
-
-			button.OnClick = () =>
+			var keyHandler = widget.Get<LogicKeyListenerWidget>("CHEATMENYOO_KEYHANDLER");
+			keyHandler.AddHandler(e =>
 			{
-				if (currentPanel != null)
-				{
-					menuRoot.RemoveChild(currentPanel);
-					currentPanel = null;
-					return;
-				}
+				if (e.Event != KeyInputEvent.Down || !hotkey.IsActivatedBy(e))
+					return false;
 
-				currentPanel = Game.LoadWidget(world, "CHEATMENYOO_PANEL", menuRoot, new WidgetArgs
+				TogglePanel(world, menuRoot);
+				return true;
+			});
+		}
+
+		void TogglePanel(World world, Widget menuRoot)
+		{
+			if (currentPanel != null)
+			{
+				menuRoot.RemoveChild(currentPanel);
+				currentPanel = null;
+				return;
+			}
+
+			currentPanel = Game.LoadWidget(world, "CHEATMENYOO_PANEL", menuRoot, new WidgetArgs
+			{
 				{
+					"onExit", (System.Action)(() =>
 					{
-						"onExit", (System.Action)(() =>
+						if (currentPanel != null)
 						{
-							if (currentPanel != null)
-							{
-								menuRoot.RemoveChild(currentPanel);
-								currentPanel = null;
-							}
-						})
-					}
-				});
-			};
+							menuRoot.RemoveChild(currentPanel);
+							currentPanel = null;
+						}
+					})
+				}
+			});
 		}
 	}
 }
