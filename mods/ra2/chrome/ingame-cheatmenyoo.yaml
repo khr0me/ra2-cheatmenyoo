@@ -1,0 +1,106 @@
+Container@CHEATMENYOO_PANEL:
+	Logic: CheatMenyooLogic
+	Y: 10
+	Width: PARENT_RIGHT
+	Height: PARENT_BOTTOM
+	Children:
+		Label@CM_TITLE:
+			Y: 26
+			Font: Bold
+			Text: CheatMenyoo
+			Align: Center
+			Width: PARENT_RIGHT
+		Label@CM_SECTION_ECONOMY:
+			X: 45
+			Y: 65
+			Font: Bold
+			Text: Economy
+		Button@CM_GIVE_200K:
+			X: 45
+			Y: 85
+			Width: 160
+			Height: 30
+			Font: Bold
+			Text: Give $200,000
+		Label@CM_SECTION_TOGGLES:
+			X: 45
+			Y: 130
+			Font: Bold
+			Text: Cheats
+		Checkbox@CM_UNLIMITED_POWER:
+			X: 45
+			Y: 155
+			Width: 200
+			Height: 20
+			Font: Regular
+			Text: Unlimited Power
+		Checkbox@CM_INSTANT_CHARGE:
+			X: 45
+			Y: 180
+			Width: 200
+			Height: 20
+			Font: Regular
+			Text: Instant Charge Time
+		Checkbox@CM_INSTANT_BUILD:
+			X: 45
+			Y: 205
+			Width: 200
+			Height: 20
+			Font: Regular
+			Text: Instant Build Speed
+		Checkbox@CM_ALL_TECH:
+			X: 45
+			Y: 230
+			Width: 200
+			Height: 20
+			Font: Regular
+			Text: Build Everything
+		Label@CM_SECTION_MAP:
+			X: 45
+			Y: 265
+			Font: Bold
+			Text: Map
+		Checkbox@CM_REVEAL_FOG:
+			X: 45
+			Y: 288
+			Width: 200
+			Height: 20
+			Font: Regular
+			Text: Reveal Fog (see enemies)
+		Button@CM_CLEAR_SHROUD:
+			X: 45
+			Y: 315
+			Width: 175
+			Height: 28
+			Font: Regular
+			Text: Explore Full Map
+		Label@CM_SECTION_SUPERWEAPONS:
+			X: 45
+			Y: 360
+			Font: Bold
+			Text: Superweapons
+		Label@CM_NUKE_LABEL:
+			X: 45
+			Y: 388
+			Font: Regular
+			Text: Nuke:
+		Button@CM_SEND_NUKE:
+			X: 90
+			Y: 383
+			Width: 120
+			Height: 26
+			Font: Regular
+			Text: Click to Target
+		Label@CM_STORM_LABEL:
+			X: 45
+			Y: 423
+			Font: Regular
+			Text: Storm:
+		Button@CM_SEND_STORM:
+			X: 90
+			Y: 418
+			Width: 120
+			Height: 26
+			Font: Regular
+			Text: Click to Target
+

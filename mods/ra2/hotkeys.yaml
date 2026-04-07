@@ -21,3 +21,10 @@ ProductionTypeAircraft: U
 ProductionTypeNaval: I
 	Description: Naval Tab 
 	Types: Production
+
+ToggleCheatPanel: NUMBER_0 Ctrl, Shift
+	Description: Toggle Cheat Panel
+	Types: World
+	Contexts: Player
+	Platform:
+		OSX: NUMBER_0 Meta, Shift

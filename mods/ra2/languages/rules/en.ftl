@@ -18,3 +18,6 @@ options-starting-units =
 
 options-difficulty =
     .normal = Normal
+
+## CheatMenyoo – suppress engine "Cheat used: ..." debug notification
+notification-cheat-used = { "" }

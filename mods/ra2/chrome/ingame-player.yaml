@@ -298,10 +298,21 @@ Container@PLAYER_WIDGETS:
 			ClickThrough: false
 			Children:
 				Container@TOP_BUTTONS:
-					Logic: MenuButtonsChromeLogic
+					Logic: MenuButtonsChromeLogic, CheatMenyooButtonLogic
 					X: 0
 					Y: 0
 					Children:
+						Button@CHEATMENYOO_BUTTON:
+							X: 18
+							Y: 21
+							Width: 65
+							Height: 23
+							Text: Cheats
+							Background: dialog3
+							Key: ToggleCheatPanel
+							TooltipText: CheatMenyoo
+							TooltipContainer: TOOLTIP_CONTAINER
+							VisualHeight: 0
 						MenuButton@DEBUG_BUTTON:
 							Logic: AddFactionSuffixLogic
 							Key: escape Shift

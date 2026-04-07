@@ -92,6 +92,7 @@ Player:
 	DeveloperMode:
 		CheckboxEnabled: true
 		CheckboxDisplayOrder: 5
+	CheatSuperweaponPower:
 	GpsWatcher:
 	Shroud:
 		FogCheckboxDisplayOrder: 3
